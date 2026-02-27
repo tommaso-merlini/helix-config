@@ -1,0 +1,61 @@
+[[language]]
+name = "verilog"
+scope = "source.verilog"
+injection-regex = "verilog"
+file-types = ["v", "sv", "svh"]
+roots = [".verible_lint_rules", "manifest.scm"]
+language-servers = [ "verible-ls" ]
+
+[language-server.verible-ls]
+command = "verible-verilog-ls"
+
+[language-server.ty]
+command = "ty"
+args = ["server"]
+
+[language-server.ruff]
+command = "ruff"
+args = ["server"]
+
+[[language]]
+name = "python"
+scope = "source.python"
+injection-regex = "python"
+file-types = ["py", "pyi", "py3", "pyw"]
+shebangs = ["python"]
+roots = ["pyproject.toml", "uv.lock", ".git", ".venv"]
+language-servers = ["ty", "ruff"]
+auto-format = true
+
+[language-server.clangd]
+command = "clangd"
+# Update the path below to match where your g++ or compiler is installed
+args = ["--query-driver=/usr/bin/g++", "--clang-tidy"]
+
+[[language]]
+name = "fortran"
+file-types = ["f90", "F90", "f", "F", "f03", "f08", "h"] # Add whatever extension ecRad is using
+
+# Explicitly define the language server
+[language-server.asm-lsp]
+command = "asm-lsp"
+
+# Override default NASM settings to use the LSP
+[[language]]
+name = "nasm"
+file-types = ["asm", "nasm"]
+language-servers = ["asm-lsp"]
+
+# Ensure standard GAS also uses it explicitly (optional, but good for custom extensions)
+[[language]]
+name = "gas"
+file-types = ["s", "S", "asm"]
+language-servers = ["asm-lsp"]
+
+[language-server.rust-analyzer.config]
+check.command = "clippy"
+
+# Optional: Enable auto-formatting on save for Rust
+[[language]]
+name = "rust"
+auto-format = true

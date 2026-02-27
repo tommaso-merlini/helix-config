@@ -1,0 +1,9 @@
+# Inherit everything from your current theme
+inherits = "gruvbox" 
+
+# Override the comment styles to remove the background (bg)
+# We only define 'fg' (foreground), so 'bg' becomes transparent by default.
+"comment" = { fg = "gray" }
+"comment.documentation" = { fg = "gray" } 
+"comment.block" = { fg = "gray" }
+"variable.parameter" = { fg = "#83a598", bg = "#282828" }

@@ -1,0 +1,7 @@
+# Inherit everything else from the base theme
+inherits = "onedarker"
+
+# Override the comment scope. 
+# We specify only a foreground color (a standard One Dark grey) and make it italic.
+# Because we don't specify a 'bg', it removes the blocky background.
+"comment" = { fg = "#5c6370", modifiers = ["italic"] }
